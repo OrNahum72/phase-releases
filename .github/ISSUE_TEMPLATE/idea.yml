@@ -1,0 +1,7 @@
+name: An idea / רעיון
+description: What should PHASE be able to do? / מה PHASE צריכה לדעת לעשות?
+labels: [idea]
+body:
+  - type: textarea
+    attributes: { label: Your idea / הרעיון }
+    validations: { required: true }

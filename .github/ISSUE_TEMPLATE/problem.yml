@@ -1,0 +1,12 @@
+name: Something is wrong / משהו לא עובד
+description: This report is public. Please leave out personal details. / הדיווח פומבי, בלי פרטים אישיים.
+labels: [problem]
+body:
+  - type: textarea
+    attributes: { label: What happened? / מה קרה?, description: What did you do, and what did you expect? / מה עשיתם ולמה ציפיתם? }
+    validations: { required: true }
+  - type: input
+    attributes: { label: PHASE version / גרסה, placeholder: 1.2.0-beta.1 }
+    validations: { required: true }
+  - type: input
+    attributes: { label: Windows version and equipment / מערכת וציוד }
