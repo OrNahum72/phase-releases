@@ -1,0 +1,36 @@
+name: List of versions
+# Writes docs/releases.json whenever a release is published, changed or withdrawn. The app and the website read
+# that file: GitHub's API allows only 60 requests an hour for everybody behind the same internet address.
+on:
+  release:
+    types: [published, edited, unpublished, deleted, prereleased, released]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency: versions
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+      - name: Write the list
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=30" --jq '[.[] | select(.draft | not) | {tag_name, draft, prerelease, body, html_url, published_at, assets: [.assets[] | {name, size, browser_download_url}]}]' > docs/releases.json
+          cat docs/releases.json
+      - name: Publish it
+        run: |
+          git add docs/releases.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update the list of versions"
+          git push
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

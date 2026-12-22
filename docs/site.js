@@ -1,13 +1,12 @@
-// The only settings of this website.
-const REPO = 'OrNahum72/phase-releases';
+// The only setting of this website.
 /** Where people ask for a place in the beta, e.g. 'https://wa.me/972…'. Empty: the button is not shown. */
 const CONTACT = '';
 
 const show = (id) => { document.getElementById(id).hidden = false; };
 if (CONTACT) for (const a of document.querySelectorAll('[data-contact]')) { a.href = CONTACT; a.hidden = false; }
 
-// the newest published version, beta or not, with a Windows installer
-fetch(`https://api.github.com/repos/${REPO}/releases?per_page=10`)
+// the newest published version, beta or not, with a Windows installer (the list is kept by .github/workflows/versions.yml)
+fetch('releases.json', { cache: 'no-cache' })
   .then((r) => (r.ok ? r.json() : []))
   .then((list) => {
     const found = list.map((r) => ({ r, file: r.assets.find((a) => /^PHASE-Setup-.*\.exe$/.test(a.name)) })).find((x) => x.file && !x.r.draft);
