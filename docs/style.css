@@ -24,6 +24,11 @@ h3 { font-size: 20px; margin: 0 0 6px; }
 .feature p { color: var(--soft); }
 .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 34px 48px; margin-top: 30px; }
 .facts p { margin: 0; color: var(--soft); }
+#download h3 { margin-top: 28px; }
+#mac { margin-top: 44px; max-width: 46em; }
+#mac p, #mac ol { color: var(--soft); }
+#mac ol { padding-inline-start: 1.4em; }
+#mac li { margin-bottom: 6px; }
 details { border-bottom: 1px solid var(--line); padding: 16px 0; }
 summary { cursor: pointer; font-weight: 700; font-size: 19px; }
 details p { color: var(--soft); margin: 10px 0 0; max-width: 46em; }

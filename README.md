@@ -2,7 +2,7 @@
 
 # PHASE
 
-DJ set preparation for Windows. **[Website](https://ornahum72.github.io/phase-releases/)** · **[Download](https://github.com/OrNahum72/phase-releases/releases)** · [Beta terms and privacy](BETA-TERMS.md)
+DJ set preparation for Windows, with a test version for Mac. **[Website](https://ornahum72.github.io/phase-releases/)** · **[Download](https://github.com/OrNahum72/phase-releases/releases)** · [Beta terms and privacy](BETA-TERMS.md)
 
 This repository contains only the published versions of PHASE and its website. The source code is not public, and PHASE is not open source.
 

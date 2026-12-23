@@ -9,4 +9,4 @@ body:
     attributes: { label: PHASE version / גרסה, placeholder: 1.2.0-beta.1 }
     validations: { required: true }
   - type: input
-    attributes: { label: Windows version and equipment / מערכת וציוד }
+    attributes: { label: Windows or macOS version, and equipment / מערכת וציוד }

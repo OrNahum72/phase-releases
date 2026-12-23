@@ -16,5 +16,14 @@ fetch('releases.json', { cache: 'no-cache' })
     document.getElementById('version').textContent = `${found.r.tag_name.replace(/^v/, '')} · ${Math.round(found.file.size / 1e6)} MB`;
     document.getElementById('notes').href = found.r.html_url;
     show('ready');
+    // the Mac test version, when that same release has it
+    const mac = ['arm64', 'x64'].map((arch) => [arch, found.r.assets.find((f) => f.name.startsWith('PHASE-') && f.name.endsWith(`-${arch}.dmg`))]);
+    if (mac.every(([, f]) => !f)) return;
+    for (const [arch, f] of mac) {
+      const link = document.getElementById(`mac-${arch}`);
+      if (f) link.href = f.browser_download_url;
+      else link.hidden = true;
+    }
+    show('mac');
   })
   .catch(() => show('soon'));
